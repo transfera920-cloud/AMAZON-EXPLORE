@@ -5,22 +5,24 @@ const SITE_URL = 'https://amazon-hike.com';
 const BASE_PATH = '/chapter22';
 const TODAY = new Date().toISOString().split('T')[0];
 
+// 章節頁：只收錄「已有全文」的章節；本文只有 TODO 註解的草稿章節不放進 sitemap（頁面本身也會 noindex）
+const chaptersDir = 'src/content/chapters';
+const publishedChapterRoutes = fs
+  .readdirSync(chaptersDir)
+  .filter((f) => f.endsWith('.md'))
+  .sort()
+  .filter((f) => {
+    const raw = fs.readFileSync(path.join(chaptersDir, f), 'utf-8');
+    const body = raw.replace(/^---[\s\S]*?\n---/, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+    return body.length > 0;
+  })
+  .map((f) => `/curriculum/${f.replace(/\.md$/, '')}/`);
+
 // All indexable pages (excluding progress)
 const indexableRoutes = [
   '/',
   '/curriculum/',
-  '/curriculum/ch01/',
-  '/curriculum/ch02/',
-  '/curriculum/ch03/',
-  '/curriculum/ch04/',
-  '/curriculum/ch05/',
-  '/curriculum/ch06/',
-  '/curriculum/ch07/',
-  '/curriculum/ch08/',
-  '/curriculum/ch09/',
-  '/curriculum/ch10/',
-  '/curriculum/ch11/',
-  '/curriculum/ch12/',
+  ...publishedChapterRoutes,
   '/cases/',
   '/practice/',
   '/diagnostic/',

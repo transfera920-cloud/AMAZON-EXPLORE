@@ -15,6 +15,10 @@ export async function getStaticPaths() {
 const { chapter } = Astro.props;
 const { Content, headings } = await render(chapter);
 
+// 草稿章節：本文去掉 HTML 註解與空白後沒有內容（例如只有 <!-- TODO: 待匯入全文 -->）
+// 草稿頁會自動 noindex，且 scripts/generate-sitemap.mjs 也會把它排除；匯入全文後自動恢復收錄。
+const isDraft = (chapter.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().length === 0;
+
 const allChapters = await getCollection('chapters');
 const sortedChapters = allChapters.sort((a, b) => a.data.chapter - b.data.chapter);
 
@@ -57,6 +61,7 @@ const h2Headings = headings.filter(h => h.depth === 2);
   ogType="article"
   breadcrumbs={breadcrumbs}
   jsonLd={chapterJsonLd}
+  noindex={isDraft}
 >
   <div class="mx-auto max-w-[1400px] px-4 py-8 grid gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
     {/* Left Sidebar: 12 Chapters Navigation (Pure <a> tags for full crawlability) */}
@@ -173,7 +178,7 @@ const h2Headings = headings.filter(h => h.depth === 2);
       )}
 
       {/* Chapter Body */}
-      {chapter.id === 'ch01' ? (
+      {!isDraft ? (
         <section class="prose-custom max-w-none text-sm leading-relaxed space-y-6">
           <Content />
         </section>
