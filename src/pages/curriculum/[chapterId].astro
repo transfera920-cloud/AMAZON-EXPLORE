@@ -178,25 +178,9 @@ const h2Headings = headings.filter(h => h.depth === 2);
       )}
 
       {/* Chapter Body */}
-      {!isDraft ? (
+      {!isDraft && (
         <section class="prose-custom max-w-none text-sm leading-relaxed space-y-6">
           <Content />
-        </section>
-      ) : (
-        <section class="border border-dashed border-[var(--border)] bg-[var(--card)] p-8 rounded-sm text-center space-y-4">
-          <div class="text-3xl">📝</div>
-          <h2 class="text-lg font-bold">本章內容待匯入</h2>
-          <p class="text-sm text-[var(--muted-foreground)] max-w-xl mx-auto leading-relaxed">
-            依設計規劃，本章前置資訊（Frontmatter、核心問題、標籤、學習資源 Schema）已建置完成。全文 Markdown 內容待後續匯入。
-          </p>
-          <div class="pt-4 flex justify-center">
-            <a
-              href={`${base}/curriculum/ch01/`}
-              class="px-4 py-2 border border-[var(--primary)] text-[var(--primary)] text-xs rounded-sm hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors"
-            >
-              ← 參閱第 1 章範例完整內容
-            </a>
-          </div>
         </section>
       )}
 
