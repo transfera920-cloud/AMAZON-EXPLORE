@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import UpgradeSections from '../components/UpgradeSections.astro';
 import { getCollection } from 'astro:content';
 import { SITE_CONFIG, generateCourseJsonLd } from '../config/site';
+import faqs from '../data/faqs.json';
 
 const chapters = await getCollection('chapters');
 const sortedChapters = chapters.sort((a, b) => a.data.chapter - b.data.chapter);
@@ -27,17 +28,27 @@ const courseJsonLd = generateCourseJsonLd(sortedChapters.map(c => ({
   title: c.data.title,
   subtitle: c.data.subtitle,
 })));
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
 <Layout
-  title="進階探勘教育系統｜亞馬遜國家山岳協會"
-  description="以地形、植被、地質、水源、天氣與風險決策為主軸的進階登山探勘教案系統：12 章方法論、案例庫、判讀練習與能力分級診斷。"
+  title="進階探勘教育系統｜登山探勘、探勘是什麼、無路探勘與進階登山｜亞馬遜國家山岳協會"
+  description="進階探勘教育：登山探勘、探勘是什麼、無路探勘、獸徑判斷與進階登山。沒有路不代表不能走，有路也不代表應該走，所有判讀都是假設，必須現場驗證。"
   canonicalPath=""
   breadcrumbs={breadcrumbs}
-  jsonLd={courseJsonLd}
+  jsonLd={[courseJsonLd, faqJsonLd]}
 >
   <div class="mx-auto max-w-[1400px] px-4 py-8 space-y-12">
-    <UpgradeSections />{/* Hero Section */}
+    {/* Hero Section */}
     <section class="border border-[var(--border)] bg-[var(--card)] p-6 lg:p-8 rounded-sm">
       <div class="max-w-4xl space-y-4">
         <div class="flex items-center gap-2">
@@ -51,7 +62,7 @@ const courseJsonLd = generateCourseJsonLd(sortedChapters.map(c => ({
         </h1>
 
         <p class="text-sm lg:text-base leading-relaxed text-[var(--muted-foreground)]">
-          以「資訊依賴 → 自主決策」為主軸的 12 章完整教材。從地圖解析度限制、等高線之外的微地形、獸徑路網辨識、植被線性缺口、谷線地質判讀，到長天數天氣風險與團隊停損制度。
+          登山探勘、無路探勘與獸徑判斷的進階登山教材：以「資訊依賴 → 自主決策」為主軸的 12 章完整教材。從地圖解析度限制、等高線之外的微地形、獸徑路網辨識、植被線性缺口、谷線地質判讀，到長天數天氣風險與團隊停損制度。探勘是什麼？就是在資訊不完整時判斷路在哪裡、能不能走，並現場驗證假設。
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -216,5 +227,6 @@ const courseJsonLd = generateCourseJsonLd(sortedChapters.map(c => ({
         </div>
       </section>
     )}
+    <UpgradeSections />
   </div>
 </Layout>

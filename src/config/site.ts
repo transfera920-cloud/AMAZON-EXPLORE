@@ -23,7 +23,7 @@ export const SITE_CONFIG: SiteConfig = {
   courseName: '進階探勘教育系統',
   defaultOgImage: 'https://amazon-hike.com/chapter22/og.png',
   datePublished: '2025-01-15T00:00:00+08:00',
-  dateModified: '2025-02-01T00:00:00+08:00',
+  dateModified: '2026-12-25T00:00:00+08:00',
   organization: {
     '@type': 'Organization',
     name: '亞馬遜國家山岳協會',
@@ -118,8 +118,8 @@ export function generateChapterJsonLd(chapter: {
       datePublished: SITE_CONFIG.datePublished,
       dateModified: SITE_CONFIG.dateModified,
       author: {
-        '@type': 'Organization',
-        name: SITE_CONFIG.organization.name,
+        '@type': 'Person',
+        name: '林裕彥',
         url: SITE_CONFIG.organization.url,
       },
       publisher: {
@@ -146,8 +146,8 @@ export function generateChapterJsonLd(chapter: {
         url: `${SITE_CONFIG.canonicalBase}curriculum/`,
       },
       author: {
-        '@type': 'Organization',
-        name: SITE_CONFIG.organization.name,
+        '@type': 'Person',
+        name: '林裕彥',
         url: SITE_CONFIG.organization.url,
       },
       publisher: {

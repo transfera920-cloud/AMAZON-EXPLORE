@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const SITE_URL = 'https://amazon-hike.com';
 const BASE_PATH = '/chapter22';
-const TODAY = new Date().toISOString().split('T')[0];
+const TODAY = '2026-12-25';
 
 // 章節頁：只收錄「已有全文」的章節；本文只有 TODO 註解的草稿章節不放進 sitemap（頁面本身也會 noindex）
 const chaptersDir = 'src/content/chapters';

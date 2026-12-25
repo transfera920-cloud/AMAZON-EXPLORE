@@ -3,7 +3,10 @@
   "compilerOptions": {
     "skipLibCheck": true,
     "paths": {
-      "@/*": ["./*"]
-    }
+      "@/*": [
+        "./*"
+      ]
+    },
+    "resolveJsonModule": true
   }
 }
